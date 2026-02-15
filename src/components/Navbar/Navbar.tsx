@@ -7,6 +7,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { API_URL } from '@/lib/constants';
 import { Menu, ShoppingCartIcon, UserIcon } from "lucide-react";
 import {
   DropdownMenu,
@@ -35,7 +36,7 @@ export default function Navbar() {
       try {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const token = (session as any).accessToken;
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart`, {
+        const response = await fetch(`${API_URL}/cart`, {
           headers: {
             token: token,
           },

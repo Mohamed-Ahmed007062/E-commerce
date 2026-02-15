@@ -21,7 +21,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Address, AddressResponse, SingleAddressResponse } from "@/Interfaces/addressInterface";
-import { MapPin, Plus, Trash2, Loader2 } from "lucide-react";
+import { API_URL } from '@/lib/constants';
+import { MapPin, Phone, User, Plus, Trash2, Home, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -59,7 +60,7 @@ export default function AddressesPage() {
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/addresses`, {
+      const response = await fetch(`${API_URL}/addresses`, {
         headers: { token: token },
       });
       const data: AddressResponse = await response.json();
@@ -83,7 +84,7 @@ export default function AddressesPage() {
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/addresses`, {
+      const response = await fetch(`${API_URL}/addresses`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -113,7 +114,7 @@ export default function AddressesPage() {
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/addresses/${addressId}`, {
+      const response = await fetch(`${API_URL}/addresses/${addressId}`, {
         method: "DELETE",
         headers: { token: token },
       });

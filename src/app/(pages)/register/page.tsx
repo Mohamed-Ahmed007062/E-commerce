@@ -25,6 +25,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { API_URL } from "@/lib/constants";
 
 const registerSchema = z
   .object({
@@ -67,7 +68,7 @@ export default function RegisterPage() {
 
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/auth/signup`,
+        `${API_URL}/auth/signup`,
         {
           method: "POST",
           headers: {

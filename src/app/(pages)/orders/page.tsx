@@ -6,6 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Order, OrdersResponse } from "@/Interfaces/orderInterface";
 import { Package, Calendar, CreditCard, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import Image from "next/image";
+import { API_URL } from '@/lib/constants';
+
+export const dynamic = "force-dynamic";
 
 export default function OrdersPage() {
   const { data: session } = useSession();
@@ -28,7 +31,7 @@ export default function OrdersPage() {
         // Actually, the common way is to get userId from the auth response and store it.
         // Let's check the session data again.
         
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders`, {
+        const response = await fetch(`${API_URL}/orders`, {
             headers: { token: token }
         });
         

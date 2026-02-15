@@ -6,9 +6,10 @@ import { Star, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
+import { API_URL } from '@/lib/constants';
 
 export default async function Products() {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`);
+  const response = await fetch(`${API_URL}/products`);
   
   if (!response.ok) {
     return (
@@ -38,7 +39,8 @@ export default async function Products() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {data?.data && data.data.map((product) => (
           <Card key={product.id || product._id} className="group overflow-hidden border-none shadow-hover transition-all duration-300 hover:-translate-y-2">
-            <div className="relative aspect-[4/5] overflow-hidden bg-accent/10">
+            <div className="relative aspect-4/5
+ overflow-hidden bg-accent/10">
               <Image
                 src={product.imageCover || ''}
                 alt={product.title || ''}
@@ -53,7 +55,8 @@ export default async function Products() {
                   SALE
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent">
+              <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-linear-to-t
+ from-black/80 to-transparent">
                 <AddToCart productId={product.id || product._id || ''} />
               </div>
             </div>

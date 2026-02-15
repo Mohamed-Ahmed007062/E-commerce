@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Address, AddressResponse } from "@/Interfaces/addressInterface";
 import { CartRes } from "@/Interfaces/CartInterface";
-import { MapPin, CreditCard, Banknote, Loader2, ArrowRight, CheckCircle2 } from "lucide-react";
+import { API_URL } from "@/lib/constants";
+import { CreditCard, Truck, ShieldCheck, ShoppingCart, User, MapPin, Loader2, CheckCircle2, Banknote, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export default function CheckoutPage() {
         const token = (session as any).accessToken;
         
         // Fetch Addresses
-        const addrRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/addresses`, {
+        const addrRes = await fetch(`${API_URL}/addresses`, {
           headers: { token: token },
         });
         const addrData: AddressResponse = await addrRes.json();
@@ -40,7 +41,7 @@ export default function CheckoutPage() {
         }
 
         // Fetch Cart
-        const cartRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart`, {
+        const cartRes = await fetch(`${API_URL}/cart`, {
           headers: { token: token },
         });
         const cartData: CartRes = await cartRes.json();
@@ -75,7 +76,7 @@ export default function CheckoutPage() {
       const cartId = cart.cartId;
 
       if (paymentMethod === "cash") {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/${cartId}`, {
+        const response = await fetch(`${API_URL}/orders/${cartId}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -99,7 +100,7 @@ export default function CheckoutPage() {
       } else {
         // Online Payment
         const baseUrl = window.location.origin;
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/checkout-session/${cartId}?url=${baseUrl}`, {
+        const response = await fetch(`${API_URL}/orders/checkout-session/${cartId}?url=${baseUrl}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

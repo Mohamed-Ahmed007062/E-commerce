@@ -4,6 +4,7 @@ import WishlistButton from '@/components/WishlistButton/WishlistButton';
 import { Card, CardContent } from '@/components/ui/card';
 import { Product } from '@/Interfaces/productInterface';
 import { Star, ChevronRight, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
+import { API_URL } from '@/lib/constants';
 import { Params } from 'next/dist/server/request/params'
 import React from 'react'
 import Link from 'next/link';
@@ -12,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 export default async function ProductDetails({params} : {params : Params}) {
   const { productId } = await params;
 
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`);
+  const response = await fetch(`${API_URL}/products/${productId}`);
   const {data: product}: {data : Product} = await response.json();
 
   return (

@@ -5,6 +5,7 @@ import { CartRes } from "@/Interfaces/CartInterface";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { API_URL } from '@/lib/constants';
 import { Minus, Plus, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import Link from "next/link";
@@ -23,7 +24,7 @@ export default function Cart() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/cart`,
+        `${API_URL}/cart`,
         {
           headers: {
             token: token,
@@ -55,7 +56,7 @@ export default function Cart() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
       await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/cart/${productId}`,
+        `${API_URL}/cart/${productId}`,
         {
           method: "DELETE",
           headers: {
@@ -77,7 +78,7 @@ export default function Cart() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
       await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/cart/${productId}`,
+        `${API_URL}/cart/${productId}`,
         {
           method: "PUT",
           headers: {
@@ -100,7 +101,7 @@ export default function Cart() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/cart`,
+        `${API_URL}/cart`,
         {
           method: "DELETE",
           headers: {

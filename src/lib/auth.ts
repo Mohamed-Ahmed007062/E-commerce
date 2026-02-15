@@ -1,6 +1,7 @@
 import NextAuth, { AuthOptions, User } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { LoginResponse } from "@/Interfaces/authInterface";
+import { API_URL } from "./constants";
 
 export const authOptions: AuthOptions = {
   providers: [
@@ -17,7 +18,7 @@ export const authOptions: AuthOptions = {
 
         try {
           const response = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/auth/signin`,
+            `${API_URL}/auth/signin`,
             {
               method: "POST",
               headers: {

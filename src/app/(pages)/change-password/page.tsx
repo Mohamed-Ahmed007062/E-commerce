@@ -24,6 +24,7 @@ import toast from "react-hot-toast";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { API_URL } from "@/lib/constants";
 
 const changePasswordSchema = z
   .object({
@@ -62,7 +63,7 @@ export default function ChangePasswordPage() {
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/changeMyPassword`, {
+      const response = await fetch(`${API_URL}/users/changeMyPassword`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

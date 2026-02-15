@@ -3,10 +3,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { API_URL } from '@/lib/constants';
+
+export const dynamic = "force-dynamic";
 
 export default async function Brands() {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/brands`, {
+    const response = await fetch(`${API_URL}/brands`, {
       cache: 'no-store'
     });
 

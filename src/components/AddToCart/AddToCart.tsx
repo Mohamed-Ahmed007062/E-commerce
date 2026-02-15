@@ -8,6 +8,7 @@ import toast from 'react-hot-toast'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import WishlistButton from '../WishlistButton/WishlistButton'
+import { API_URL } from '@/lib/constants'
 
 export default function AddToCart({productId, showWishlistButton = true}: {productId : string, showWishlistButton? : boolean}) {
     const [isLoading, setLoading] = useState(false)
@@ -25,7 +26,7 @@ export default function AddToCart({productId, showWishlistButton = true}: {produ
             setLoading(true)
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const token = (session as any).accessToken
-            const response = await fetch('https://ecommerce.routemisr.com/api/v1/cart', {
+            const response = await fetch(`${API_URL}/cart`, {
                 method: 'POST',
                 body: JSON.stringify({ productId }),
                 headers:{

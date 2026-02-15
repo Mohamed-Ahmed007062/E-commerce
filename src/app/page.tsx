@@ -11,6 +11,7 @@ import { ShoppingCart, Heart, Star, ChevronRight, ArrowRight } from "lucide-reac
 import AddToCart from "@/components/AddToCart/AddToCart";
 import WishlistButton from "@/components/WishlistButton/WishlistButton";
 import { Badge } from "@/components/ui/badge";
+import { API_URL } from "@/lib/constants";
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -21,8 +22,8 @@ export default function Home() {
     const fetchData = async () => {
       try {
         const [prodRes, catRes] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?limit=8`),
-          fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories`)
+          fetch(`${API_URL}/products?limit=8`),
+          fetch(`${API_URL}/categories`)
         ]);
         
         const prodData = await prodRes.json();
@@ -98,7 +99,7 @@ export default function Home() {
           {loading ? (
              Array.from({ length: 8 }).map((_, i) => (
               <Card key={i} className="overflow-hidden">
-                <div className="aspect-[4/5] bg-accent/20 animate-pulse" />
+                <div className="aspect-4/5 bg-accent/20 animate-pulse" />
                 <div className="p-4 space-y-2">
                   <div className="h-4 bg-accent/20 animate-pulse w-3/4 rounded" />
                   <div className="h-4 bg-accent/20 animate-pulse w-1/2 rounded" />
@@ -108,7 +109,7 @@ export default function Home() {
           ) : (
             products.map((product) => (
               <Card key={product._id} className="group overflow-hidden border-none shadow-hover transition-all duration-300 hover:-translate-y-2">
-                <div className="relative aspect-[4/5] overflow-hidden bg-accent/10">
+                <div className="relative aspect-4/5 overflow-hidden bg-accent/10">
                   <Image
                     src={product.imageCover || ""}
                     alt={product.title || ""}
@@ -123,7 +124,7 @@ export default function Home() {
                       SALE
                     </div>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent">
+                  <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-linear-to-t from-black/80 to-transparent">
                     <AddToCart productId={product.id || product._id || ""} />
                   </div>
                 </div>

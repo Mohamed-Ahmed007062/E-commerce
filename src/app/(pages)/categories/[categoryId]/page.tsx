@@ -2,6 +2,8 @@ import { ProductResponse } from '@/Interfaces/productInterface';
 import AddToCart from '@/components/AddToCart/AddToCart';
 import WishlistButton from '@/components/WishlistButton/WishlistButton';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { API_URL } from '@/lib/constants';
 import { Star, ChevronRight, PackageSearch } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,7 +14,7 @@ export default async function CategoryProducts({ params }: { params: Params }) {
     const { categoryId } = await params;
 
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/products?category[in]=${categoryId}`,
+      `${API_URL}/products?category[in]=${categoryId}`,
       { cache: 'no-store' }
     );
 
@@ -47,7 +49,7 @@ export default async function CategoryProducts({ params }: { params: Params }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {data.data.map((product) => (
               <Card key={product.id || product._id} className="group overflow-hidden border-none shadow-hover transition-all duration-300 hover:-translate-y-2">
-                <div className="relative aspect-[4/5] overflow-hidden bg-accent/10">
+                <div className="relative aspect-4/5 overflow-hidden bg-accent/10">
                   <Image
                     src={product.imageCover || ''}
                     alt={product.title || ''}
@@ -57,7 +59,7 @@ export default async function CategoryProducts({ params }: { params: Params }) {
                   <div className="absolute top-4 right-4 z-10">
                     <WishlistButton productId={product.id || product._id || ''} />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent">
+                  <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-linear-to-t from-black/80 to-transparent">
                     <AddToCart productId={product.id || product._id || ''} />
                   </div>
                 </div>

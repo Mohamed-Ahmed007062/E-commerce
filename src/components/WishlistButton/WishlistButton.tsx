@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { API_URL } from '@/lib/constants';
 import { WishlistAddResponse } from "@/Interfaces/wishlistInterface";
 
 interface WishlistButtonProps {
@@ -29,7 +30,7 @@ export default function WishlistButton({ productId }: WishlistButtonProps) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/wishlist`,
+        `${API_URL}/wishlist`,
         {
           method: "POST",
           headers: {

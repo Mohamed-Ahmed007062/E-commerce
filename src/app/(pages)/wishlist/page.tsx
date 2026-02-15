@@ -7,7 +7,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Trash2, ShoppingCart, Star, Loader2, Heart } from "lucide-react";
-import toast from "react-hot-toast";
+import toast from 'react-hot-toast';
+import { API_URL } from '@/lib/constants';
+
+export const dynamic = "force-dynamic";
 import AddToCart from "@/components/AddToCart/AddToCart";
 import { Badge } from "@/components/ui/badge";
 
@@ -22,7 +25,7 @@ export default function WishlistPage() {
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/wishlist`, {
+      const response = await fetch(`${API_URL}/wishlist`, {
         headers: { token: token },
       });
       const data = await response.json();
@@ -48,7 +51,7 @@ export default function WishlistPage() {
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const token = (session as any).accessToken;
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/wishlist/${productId}`, {
+      const response = await fetch(`${API_URL}/wishlist/${productId}`, {
         method: "DELETE",
         headers: { token: token },
       });
@@ -97,7 +100,7 @@ export default function WishlistPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {wishlist.map((product) => (
           <Card key={product.id || product._id} className="group overflow-hidden border-none shadow-hover transition-all duration-300 hover:-translate-y-1">
-            <div className="relative aspect-[4/5] bg-accent/10 overflow-hidden">
+            <div className="relative aspect-4/5 bg-accent/10 overflow-hidden">
               <Image
                 src={product.imageCover || ""}
                 alt={product.title || ""}

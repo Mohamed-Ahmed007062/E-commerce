@@ -24,6 +24,7 @@ import toast from "react-hot-toast";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { API_URL } from "@/lib/constants";
 
 const emailSchema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
@@ -66,7 +67,7 @@ export default function ForgotPasswordPage() {
   const onEmailSubmit = async (data: EmailFormValues) => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/forgotPasswords`, {
+      const response = await fetch(`${API_URL}/auth/forgotPasswords`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -89,7 +90,7 @@ export default function ForgotPasswordPage() {
   const onCodeSubmit = async (data: CodeFormValues) => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/verifyResetCode`, {
+      const response = await fetch(`${API_URL}/auth/verifyResetCode`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -112,7 +113,7 @@ export default function ForgotPasswordPage() {
   const onResetSubmit = async (data: ResetFormValues) => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/resetPassword`, {
+      const response = await fetch(`${API_URL}/auth/resetPassword`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
